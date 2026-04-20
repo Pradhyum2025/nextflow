@@ -1,0 +1,53 @@
+{
+  "configPath": "E:\\NextFlow\\.trigger\\tmp\\build-RyizPW\\trigger.config.mjs",
+  "customConditions": [
+  ],
+  "prompts": [
+  ],
+  "queues": [
+  ],
+  "runtime": "node",
+  "runtimeVersion": "22.14.0",
+  "tasks": [
+    {
+      "entryPoint": "E:\\NextFlow\\.trigger\\tmp\\build-RyizPW\\orchestrate-workflow.mjs",
+      "filePath": "trigger/orchestrate-workflow.ts",
+      "id": "orchestrate-workflow",
+      "maxDuration": 900
+    },
+    {
+      "entryPoint": "E:\\NextFlow\\.trigger\\tmp\\build-RyizPW\\crop-image.mjs",
+      "filePath": "trigger/crop-image.ts",
+      "id": "crop-image",
+      "maxDuration": 3600
+    },
+    {
+      "entryPoint": "E:\\NextFlow\\.trigger\\tmp\\build-RyizPW\\extract-frame.mjs",
+      "filePath": "trigger/extract-frame.ts",
+      "id": "extract-frame",
+      "maxDuration": 3600
+    },
+    {
+      "entryPoint": "E:\\NextFlow\\.trigger\\tmp\\build-RyizPW\\gemini-llm.mjs",
+      "filePath": "trigger/gemini-llm.ts",
+      "id": "gemini-llm",
+      "maxDuration": 120
+    }
+  ],
+  "timings": {
+    "trigger/crop-image.ts": 73.15370000000001,
+    "trigger/db.ts": 0.8795999999999822,
+    "trigger/extract-frame.ts": 0.6964000000000397,
+    "trigger/gemini-llm.ts": 0.6954000000000065,
+    "trigger/lib/execution/node-handlers.ts": 0.643600000000049,
+    "trigger/lib/execution/node-validators.ts": 18.582100000000025,
+    "trigger/lib/execution/persist-execution.ts": 1.438699999999983,
+    "trigger/lib/execution/types.ts": 0.530900000000031,
+    "trigger/lib/execution/url-probe.ts": 0.70150000000001,
+    "trigger/lib/gemini-inline.ts": 2.05600000000004,
+    "trigger/lib/graph-resolve.ts": 2.897899999999993,
+    "trigger/lib/with-timeout.ts": 0.5025999999999726,
+    "trigger/orchestrate-workflow.ts": 51.03679999999997
+  },
+  "workerEntryPoint": "E:\\NextFlow\\.trigger\\tmp\\build-RyizPW\\dev-run-worker.mjs"
+}

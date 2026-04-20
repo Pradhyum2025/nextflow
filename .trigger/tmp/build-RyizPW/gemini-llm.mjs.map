@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../trigger/gemini-llm.ts"],
+  "sourcesContent": ["// ---------------------------------------------------------------------\n// <copyright file=\"gemini-llm.ts\" company=\"NextFLow\">\n// Copyright (c) NextFLow. All rights reserved.\n// </copyright>\n// ---------------------------------------------------------------------\n\nimport { task } from \"@trigger.dev/sdk\";\nimport { generateGeminiLlmOutput, type GeminiInlinePayload } from \"./lib/gemini-inline\";\n\nexport type GeminiLlmPayload = GeminiInlinePayload;\n\n/** Standalone task (optional); orchestrate-workflow calls Gemini inline to avoid nested-run TTL issues. */\nexport const geminiLlmTask = task({\n  id: \"gemini-llm\",\n  maxDuration: 120,\n  run: async (payload: GeminiLlmPayload) => {\n    return generateGeminiLlmOutput(payload);\n  },\n});\n"],
+  "mappings": ";;;;;;;;;;;;;;AAAA;AAYO,IAAM,gBAAgB,KAAK;AAAA,EAChC,IAAI;AAAA,EACJ,aAAa;AAAA,EACb,KAAK,8BAAO,YAA8B;AACxC,WAAO,wBAAwB,OAAO;AAAA,EACxC,GAFK;AAGP,CAAC;",
+  "names": []
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../trigger.config.ts"],
+  "sourcesContent": ["// ---------------------------------------------------------------------\n// <copyright file=\"trigger.config.ts\" company=\"NextFLow\">\n// Copyright (c) NextFLow. All rights reserved.\n// </copyright>\n// ---------------------------------------------------------------------\n\nimport { defineConfig } from \"@trigger.dev/sdk\";\n\nexport default defineConfig({\n  project: process.env[\"TRIGGER_PROJECT_REF\"] ?? \"nextflow-placeholder\",\n  dirs: [\"./trigger\"],\n  maxDuration: 3600,\n  build: {},\n});\nexport const resolveEnvVars = undefined;"],
+  "mappings": ";;;;;;;;;AAAA;AAQA,IAAO,yBAAQ,aAAa;AAAA,EAC1B,SAAS,QAAQ,IAAI,qBAAqB,KAAK;AAAA,EAC/C,MAAM,CAAC,WAAW;AAAA,EAClB,aAAa;AAAA,EACb,OAAO,CAAC;AACV,CAAC;AACM,IAAM,iBAAiB;",
+  "names": []
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../trigger/lib/with-timeout.ts"],
+  "sourcesContent": ["// ---------------------------------------------------------------------\n// <copyright file=\"with-timeout.ts\" company=\"NextFLow\">\n// Copyright (c) NextFLow. All rights reserved.\n// </copyright>\n// ---------------------------------------------------------------------\n\n/**\n * Rejects with `Error` if `promise` does not settle within `ms`.\n * Does not cancel the underlying work.\n */\nexport async function withTimeout<T>(\n  promise: Promise<T>,\n  ms: number,\n  label = \"Operation\",\n): Promise<T> {\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  try {\n    return await Promise.race([\n      promise,\n      new Promise<T>((_, reject) => {\n        timer = setTimeout(() => {\n          reject(new Error(`${label} timed out after ${ms}ms`));\n        }, ms);\n      }),\n    ]);\n  } finally {\n    if (timer !== undefined) clearTimeout(timer);\n  }\n}\n"],
+  "mappings": ";;;;;;AAAA;AAUA,eAAsB,YACpB,SACA,IACA,QAAQ,aACI;AACZ,MAAI;AACJ,MAAI;AACF,WAAO,MAAM,QAAQ,KAAK;AAAA,MACxB;AAAA,MACA,IAAI,QAAW,CAAC,GAAG,WAAW;AAC5B,gBAAQ,WAAW,MAAM;AACvB,iBAAO,IAAI,MAAM,GAAG,KAAK,oBAAoB,EAAE,IAAI,CAAC;AAAA,QACtD,GAAG,EAAE;AAAA,MACP,CAAC;AAAA,IACH,CAAC;AAAA,EACH,UAAE;AACA,QAAI,UAAU,OAAW,cAAa,KAAK;AAAA,EAC7C;AACF;AAlBsB;",
+  "names": []
+}

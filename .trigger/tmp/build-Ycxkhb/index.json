@@ -1,0 +1,74 @@
+{
+  "configPath": "E:\\NextFlow\\.trigger\\tmp\\build-Ycxkhb\\trigger.config.mjs",
+  "customConditions": [
+  ],
+  "prompts": [
+  ],
+  "queues": [
+  ],
+  "runtime": "node",
+  "runtimeVersion": "22.14.0",
+  "tasks": [
+    {
+      "entryPoint": "E:\\NextFlow\\.trigger\\tmp\\build-Ycxkhb\\orchestrate-workflow.mjs",
+      "filePath": "trigger/orchestrate-workflow.ts",
+      "id": "orchestrate-workflow",
+      "maxDuration": 900,
+      "retry": {
+        "factor": 2,
+        "maxAttempts": 3,
+        "maxTimeoutInMs": 30000,
+        "minTimeoutInMs": 1000,
+        "randomize": false
+      }
+    },
+    {
+      "entryPoint": "E:\\NextFlow\\.trigger\\tmp\\build-Ycxkhb\\crop-image.mjs",
+      "filePath": "trigger/crop-image.ts",
+      "id": "crop-image",
+      "maxDuration": 3600,
+      "retry": {
+        "factor": 2,
+        "maxAttempts": 3,
+        "maxTimeoutInMs": 10000,
+        "minTimeoutInMs": 500,
+        "randomize": false
+      }
+    },
+    {
+      "entryPoint": "E:\\NextFlow\\.trigger\\tmp\\build-Ycxkhb\\extract-frame.mjs",
+      "filePath": "trigger/extract-frame.ts",
+      "id": "extract-frame",
+      "maxDuration": 3600,
+      "retry": {
+        "factor": 2,
+        "maxAttempts": 3,
+        "maxTimeoutInMs": 10000,
+        "minTimeoutInMs": 500,
+        "randomize": false
+      }
+    },
+    {
+      "entryPoint": "E:\\NextFlow\\.trigger\\tmp\\build-Ycxkhb\\gemini-llm.mjs",
+      "filePath": "trigger/gemini-llm.ts",
+      "id": "gemini-llm",
+      "maxDuration": 120
+    }
+  ],
+  "timings": {
+    "trigger/crop-image.ts": 28.56559999999996,
+    "trigger/db.ts": 0.8242999999999938,
+    "trigger/extract-frame.ts": 0.7623999999999569,
+    "trigger/gemini-llm.ts": 0.6685999999999694,
+    "trigger/lib/execution/node-handlers.ts": 0.7550999999999704,
+    "trigger/lib/execution/node-validators.ts": 16.11100000000002,
+    "trigger/lib/execution/persist-execution.ts": 1.3579000000000008,
+    "trigger/lib/execution/types.ts": 0.3686999999999898,
+    "trigger/lib/execution/url-probe.ts": 0.5405999999999835,
+    "trigger/lib/gemini-inline.ts": 1.8651999999999873,
+    "trigger/lib/graph-resolve.ts": 2.8922999999999774,
+    "trigger/lib/with-timeout.ts": 0.7477000000000089,
+    "trigger/orchestrate-workflow.ts": 42.834
+  },
+  "workerEntryPoint": "E:\\NextFlow\\.trigger\\tmp\\build-Ycxkhb\\dev-run-worker.mjs"
+}

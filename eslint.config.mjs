@@ -1,0 +1,17 @@
+// ---------------------------------------------------------------------
+// <copyright file="eslint.config.mjs" company="NextFLow">
+// Copyright (c) NextFLow. All rights reserved.
+// </copyright>
+// ---------------------------------------------------------------------
+
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "coverage/**"]),
+]);
+
+export default eslintConfig;
